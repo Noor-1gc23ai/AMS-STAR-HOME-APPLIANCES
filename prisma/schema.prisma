@@ -1,0 +1,425 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  phone          String?
+  password       String
+  role           Role            @default(CUSTOMER)
+  avatar         String?
+  isActive       Boolean         @default(true)
+  emailVerified  Boolean         @default(false)
+  language       Language        @default(ENGLISH)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  addresses      Address[]
+  bookings       Booking[]
+  cartItems      CartItem[]
+  notifications  Notification[]
+  orders         Order[]
+  passwordResets PasswordReset[]
+  reviews        Review[]
+  wishlistItems  WishlistItem[]
+}
+
+model Address {
+  id        String    @id @default(cuid())
+  userId    String
+  label     String    @default("Home")
+  street    String
+  area      String
+  city      String    @default("Bengaluru")
+  state     String    @default("Karnataka")
+  pincode   String
+  landmark  String?
+  isDefault Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+  orders    Order[]
+
+  @@index([userId])
+}
+
+model Mechanic {
+  id           String          @id @default(cuid())
+  name         String
+  phone        String          @unique
+  email        String?
+  photo        String?
+  skills       ApplianceType[]
+  workingHours Json
+  isActive     Boolean         @default(true)
+  rating       Float           @default(0)
+  totalJobs    Int             @default(0)
+  notes        String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  bookings     Booking[]
+  availability MechanicSlot[]
+}
+
+model MechanicSlot {
+  id         String   @id @default(cuid())
+  mechanicId String
+  date       DateTime @db.Date
+  startTime  String
+  endTime    String
+  isBooked   Boolean  @default(false)
+  isBlocked  Boolean  @default(false)
+  note       String?
+  createdAt  DateTime @default(now())
+  mechanic   Mechanic @relation(fields: [mechanicId], references: [id], onDelete: Cascade)
+
+  @@unique([mechanicId, date, startTime])
+  @@index([date])
+}
+
+model Booking {
+  id               String                 @id @default(cuid())
+  bookingNumber    String                 @unique
+  customerId       String
+  mechanicId       String?
+  addressId        String?
+  applianceType    ApplianceType
+  issueCategory    String
+  issueDescription String?
+  preferredDate    DateTime
+  preferredSlot    String
+  confirmedDate    DateTime?
+  confirmedSlot    String?
+  status           BookingStatus          @default(PENDING)
+  totalAmount      Decimal?               @db.Decimal(10, 2)
+  paymentStatus    PaymentStatus          @default(PENDING)
+  paymentMethod    PaymentMethod?
+  notes            String?
+  adminNotes       String?
+  cancelReason     String?
+  alternateSlots   Json?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  address          Address?               @relation(fields: [addressId], references: [id])
+  customer         User                   @relation(fields: [customerId], references: [id])
+  mechanic         Mechanic?              @relation(fields: [mechanicId], references: [id])
+  statusHistory    BookingStatusHistory[]
+
+  @@index([customerId])
+  @@index([mechanicId])
+  @@index([status])
+  @@index([preferredDate])
+}
+
+model BookingStatusHistory {
+  id        String        @id @default(cuid())
+  bookingId String
+  status    BookingStatus
+  note      String?
+  createdAt DateTime      @default(now())
+  booking   Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  image       String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Product {
+  id                String           @id @default(cuid())
+  name              String
+  slug              String           @unique
+  description       String?
+  specifications    Json?
+  categoryId        String
+  brand             String?
+  condition         ProductCondition @default(NEW)
+  price             Decimal          @db.Decimal(10, 2)
+  comparePrice      Decimal?         @db.Decimal(10, 2)
+  stock             Int              @default(0)
+  lowStockThreshold Int              @default(5)
+  sku               String?          @unique
+  isFeatured        Boolean          @default(false)
+  isActive          Boolean          @default(true)
+  rating            Float            @default(0)
+  reviewCount       Int              @default(0)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  cartItems         CartItem[]
+  offerProducts     OfferProduct[]
+  orderItems        OrderItem[]
+  category          Category         @relation(fields: [categoryId], references: [id])
+  images            ProductImage[]
+  reviews           Review[]
+  wishlistItems     WishlistItem[]
+
+  @@index([categoryId])
+  @@index([isActive])
+  @@index([isFeatured])
+  @@index([brand])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model Offer {
+  id            String         @id @default(cuid())
+  title         String
+  description   String?
+  type          OfferType
+  discountValue Decimal        @db.Decimal(10, 2)
+  minOrderValue Decimal?       @db.Decimal(10, 2)
+  maxDiscount   Decimal?       @db.Decimal(10, 2)
+  startDate     DateTime
+  endDate       DateTime
+  isActive      Boolean        @default(true)
+  badge         String?
+  bannerImage   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  products      OfferProduct[]
+
+  @@index([isActive])
+  @@index([startDate, endDate])
+}
+
+model OfferProduct {
+  id        String  @id @default(cuid())
+  offerId   String
+  productId String
+  offer     Offer   @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([offerId, productId])
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  orderNumber   String        @unique
+  userId        String
+  addressId     String?
+  status        OrderStatus   @default(PENDING)
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(PENDING)
+  subtotal      Decimal       @db.Decimal(10, 2)
+  discount      Decimal       @default(0) @db.Decimal(10, 2)
+  total         Decimal       @db.Decimal(10, 2)
+  notes         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  address       Address?      @relation(fields: [addressId], references: [id])
+  user          User          @relation(fields: [userId], references: [id])
+  items         OrderItem[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  productId   String
+  productName String
+  price       Decimal @db.Decimal(10, 2)
+  quantity    Int
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  userId     String
+  productId  String
+  rating     Int
+  comment    String?
+  isVerified Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(GENERAL)
+  isRead    Boolean          @default(false)
+  link      String?
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, isRead])
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model WebsiteSettings {
+  id            String   @id @default(cuid())
+  businessName  String
+  tagline       String?
+  phone         String
+  whatsapp      String
+  email         String
+  address       String
+  city          String
+  state         String
+  pincode       String
+  googleMapsUrl String?
+  facebookUrl   String?
+  instagramUrl  String?
+  youtubeUrl    String?
+  workingHours  String?
+  logo          String?
+  favicon       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum Language {
+  ENGLISH
+  URDU
+  KANNADA
+}
+
+enum ApplianceType {
+  REFRIGERATOR
+  WASHING_MACHINE
+  MICROWAVE_OVEN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  ASSIGNED
+  EN_ROUTE
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  RESCHEDULED
+  AWAITING_CUSTOMER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+  FAILED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum ProductCondition {
+  NEW
+  SECOND_HAND
+  REFURBISHED
+}
+
+enum OfferType {
+  PERCENTAGE
+  FLAT
+  BOGO
+  FLASH_SALE
+  SEASONAL
+  FESTIVAL
+}
+
+enum NotificationType {
+  BOOKING
+  ORDER
+  PAYMENT
+  GENERAL
+  ALERT
+}
