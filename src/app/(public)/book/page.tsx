@@ -195,7 +195,7 @@ export default function BookPage() {
 
             {/* Step 2: Issue Details */}
             <div className={cn("space-y-6", currentStep !== 1 && "hidden")}>
-              <h2 className="text-xl font-semibold">What's the issue?</h2>
+              <h2 className="text-xl font-semibold">What&apos;s the issue?</h2>
               
               <div className="space-y-4">
                 <label className="text-sm font-medium">Issue Category</label>
