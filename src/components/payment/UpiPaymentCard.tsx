@@ -29,7 +29,7 @@ export default function UpiPaymentCard() {
       </h3>
 
       <Button className="w-full mt-6">
-        I've Paid
+        I&apos;ve Paid
       </Button>
     </div>
   );
