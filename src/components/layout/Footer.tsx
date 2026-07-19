@@ -13,7 +13,7 @@ export function Footer() {
               <span>AMS Star</span>
             </Link>
             <p className="text-muted/80 text-sm leading-relaxed max-w-xs">
-              Bengaluru's trusted neighborhood service desk for home appliance repairs and premium second-hand appliances.
+              Bengaluru&apos;s trusted neighborhood service desk for home appliance repairs and premium second-hand appliances.
             </p>
             <div className="flex items-center gap-4 pt-2">
               <a href="#" className="text-muted hover:text-primary transition-colors"><Instagram className="w-5 h-5" /></a>

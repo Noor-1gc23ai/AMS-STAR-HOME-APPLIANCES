@@ -13,7 +13,7 @@ export function HeroContent() {
       </h1>
 
 <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto text-pretty">
-        Bengaluru's trusted repair experts for refrigerators, washing machines,
+        Bengaluru&apos;s trusted repair experts for refrigerators, washing machines,
         and microwaves. Book a certified mechanic in minutes with same-day
         service available across the city.
       </p>

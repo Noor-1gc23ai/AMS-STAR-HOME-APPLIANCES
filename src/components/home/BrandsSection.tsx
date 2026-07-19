@@ -25,7 +25,7 @@ export function BrandsSection() {
 
           <p className="mt-4 text-lg text-muted-foreground">
             Our technicians are experienced in servicing appliances from the
-            industry's leading brands.
+            industry&apos;s leading brands.
           </p>
         </div>
 

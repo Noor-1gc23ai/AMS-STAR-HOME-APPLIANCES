@@ -35,7 +35,7 @@ export default function BookingDetailPage() {
   if (!booking) {
     return (
       <div className="text-center py-16 space-y-4">
-        <p className="text-muted-foreground">We couldn't find that booking.</p>
+        <p className="text-muted-foreground">We couldn&apos;t find that booking.</p>
         <Link href="/dashboard/bookings">
           <Button variant="outline">Back to My Bookings</Button>
         </Link>

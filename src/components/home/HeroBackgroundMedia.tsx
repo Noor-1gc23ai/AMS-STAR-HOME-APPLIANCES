@@ -32,21 +32,33 @@ export function HeroBackgroundMedia() {
 
   const eligibleForVideo = isDesktop && !prefersReducedMotion() && !isSaveData();
 
-  useEffect(() => {
-    if (!eligibleForVideo) return;
+ useEffect(() => {
+  if (!eligibleForVideo) return;
 
-    // Wait until the browser has a spare moment (i.e. after the initial
-    // paint/hydration rush) before spending bandwidth on the video.
-    const idle =
-      "requestIdleCallback" in window
-        ? window.requestIdleCallback(() => setShouldLoadVideo(true), { timeout: 2000 })
-        : window.setTimeout(() => setShouldLoadVideo(true), 300);
+  let timeoutId: number | undefined;
+  let idleId: number | undefined;
 
-    return () => {
-      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle as number);
-      else window.clearTimeout(idle as number);
-    };
-  }, [eligibleForVideo]);
+  if (typeof window.requestIdleCallback === "function") {
+    idleId = window.requestIdleCallback(
+      () => setShouldLoadVideo(true),
+      { timeout: 2000 }
+    );
+  } else {
+    timeoutId = window.setTimeout(() => {
+      setShouldLoadVideo(true);
+    }, 300);
+  }
+
+  return () => {
+    if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+      window.cancelIdleCallback(idleId);
+    }
+
+    if (timeoutId !== undefined) {
+      window.clearTimeout(timeoutId);
+    }
+  };
+}, [eligibleForVideo]);
 
   return (
     <div className="relative w-full h-full">

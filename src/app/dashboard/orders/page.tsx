@@ -74,7 +74,7 @@ export default function CustomerOrdersPage() {
             </div>
             <div>
               <h3 className="text-lg font-semibold">No orders yet</h3>
-              <p className="text-muted-foreground text-sm mt-1">You haven't purchased anything from the shop.</p>
+              <p className="text-muted-foreground text-sm mt-1">You haven&apos;t purchased anything from the shop.</p>
             </div>
           </CardContent>
         </Card>

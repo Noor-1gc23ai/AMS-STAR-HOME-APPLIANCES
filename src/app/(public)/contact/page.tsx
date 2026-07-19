@@ -11,7 +11,7 @@ export default function ContactPage() {
       <div className="text-center space-y-4 mb-16">
         <h1 className="text-4xl font-bold font-heading">Get in Touch</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Need help with a repair booking? Looking for a specific appliance? We're here to help.
+          Need help with a repair booking? Looking for a specific appliance? We&apos;re here to help.
         </p>
       </div>
 

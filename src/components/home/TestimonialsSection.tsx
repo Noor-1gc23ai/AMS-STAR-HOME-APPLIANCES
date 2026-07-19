@@ -54,7 +54,7 @@ export function TestimonialsSection() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed mb-6">
-                "{testimonial.review}"
+                &quot;{testimonial.review}&quot;
               </p>
 
               <div>

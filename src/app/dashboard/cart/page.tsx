@@ -190,7 +190,7 @@ export default function CartPage() {
             </h3>
 
             <p className="text-muted-foreground mt-2">
-              Looks like you haven't added anything to your cart yet.
+              Looks like you haven&apos;t added anything to your cart yet.
             </p>
 
             <Link href="/shop">

@@ -96,7 +96,7 @@ export default function NotificationsPage() {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-xl font-semibold">You're all caught up!</h3>
+              <h3 className="text-xl font-semibold">You&apos;re all caught up!</h3>
               <p className="text-muted-foreground mt-1">No new notifications to show right now.</p>
             </div>
           </CardContent>

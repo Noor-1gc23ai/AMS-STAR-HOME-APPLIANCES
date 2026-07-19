@@ -112,7 +112,7 @@ export default function CheckoutPage() {
                 </div>
               ) : (
                 <div className="text-center py-6">
-                  <p className="text-muted-foreground mb-4">You don't have any saved addresses.</p>
+                  <p className="text-muted-foreground mb-4">You don&apos;t have any saved addresses.</p>
                   <Link href="/dashboard/addresses">
                     <Button variant="outline">Add New Address</Button>
                   </Link>

@@ -76,7 +76,7 @@ export default function OffersPage() {
             </div>
             <div>
               <h3 className="text-xl font-semibold">No active offers</h3>
-              <p className="text-muted-foreground mt-2 max-w-md mx-auto">We don't have any promotions running right now. Check back later or subscribe to our newsletter.</p>
+              <p className="text-muted-foreground mt-2 max-w-md mx-auto">We don&apos;t have any promotions running right now. Check back later or subscribe to our newsletter.</p>
             </div>
           </CardContent>
         </Card>

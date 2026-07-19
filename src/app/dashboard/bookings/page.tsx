@@ -99,7 +99,7 @@ export default function BookingsPage() {
             </div>
             <div>
               <h3 className="text-lg font-semibold">No bookings yet</h3>
-              <p className="text-muted-foreground text-sm mt-1">You haven't booked any repairs.</p>
+              <p className="text-muted-foreground text-sm mt-1">You haven&apos;t booked any repairs.</p>
             </div>
             <Link href="/book" className="mt-4">
               <Button>Book a Repair</Button>

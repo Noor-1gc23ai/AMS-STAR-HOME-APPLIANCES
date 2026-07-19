@@ -14,7 +14,7 @@ export default function ServicesPage() {
           <Badge className="bg-primary text-primary-foreground hover:bg-primary border-none">Our Expertise</Badge>
           <h1 className="text-4xl md:text-5xl font-bold font-heading">Professional Appliance Repair</h1>
           <p className="text-xl text-muted/80 leading-relaxed">
-            Bengaluru's top mechanics ready to fix your essential home appliances. Transparent pricing, no hidden fees.
+            Bengaluru&apos;s top mechanics ready to fix your essential home appliances. Transparent pricing, no hidden fees.
           </p>
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function ServicesPage() {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold font-heading">Clear, honest pricing</h2>
-            <p className="text-muted-foreground mt-4">We believe in transparency. Here's how we charge.</p>
+            <p className="text-muted-foreground mt-4">We believe in transparency. Here&apos; how we charge.</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -120,7 +120,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
                 <p className="text-muted-foreground text-sm">
-                  This covers the mechanic's travel and diagnosis. If you proceed with the repair, this amount is often waived or adjusted in the final bill.
+                  This covers the mechanic&apos; travel and diagnosis. If you proceed with the repair, this amount is often waived or adjusted in the final bill.
                 </p>
               </CardContent>
             </Card>
