@@ -1,11 +1,18 @@
 import { PrismaClient } from "@prisma/client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Prisma Client Singleton
+// Prisma Client Singleton (lazy)
 //
 // In development, Next.js hot-reload creates new module instances on each
-// change. Without this singleton pattern, each reload would open a new
+// change. Without the singleton pattern below, each reload would open a new
 // database connection, exhausting the connection pool quickly.
+//
+// The client is constructed lazily — on first actual property access — not
+// at module import time. This matters because `next build` has a "Collecting
+// page data" step that imports every route file to statically analyze it,
+// without ever calling anything inside them. Eagerly constructing the client
+// at import time meant the build crashed on missing DATABASE_URL for every
+// route that merely imported this file, even though no query was ever run.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const globalForPrisma = globalThis as unknown as {
@@ -30,8 +37,20 @@ function createPrismaClient(): PrismaClient {
   });
 }
 
-export const db = globalForPrisma.prisma ?? createPrismaClient();
+let instance: PrismaClient | undefined = globalForPrisma.prisma;
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = db;
+function getPrismaClient(): PrismaClient {
+  if (!instance) {
+    instance = createPrismaClient();
+    if (process.env.NODE_ENV !== "production") {
+      globalForPrisma.prisma = instance;
+    }
+  }
+  return instance;
 }
+
+export const db = new Proxy({} as PrismaClient, {
+  get(_target, prop, receiver) {
+    return Reflect.get(getPrismaClient() as object, prop, receiver);
+  },
+});
