@@ -1,115 +1,126 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Phone, Mail, Clock, ShieldCheck, AlertCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { MapPin, Phone, Mail, Clock, ShieldCheck, MessageSquare, Wrench } from "lucide-react";
+import { ContactForm } from "@/components/home/ContactForm";
 
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-6xl">
-      <div className="text-center space-y-4 mb-16">
-        <h1 className="text-4xl font-bold font-heading">Get in Touch</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Need help with a repair booking? Looking for a specific appliance? We&apos;re here to help.
-        </p>
-      </div>
+    <div className="flex flex-col min-h-screen bg-background">
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-background text-white py-24 px-4 text-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-blue-500/10 blur-3xl pointer-events-none" />
+        <div className="container mx-auto max-w-3xl space-y-6 relative z-10">
+          <Badge className="bg-primary text-primary-foreground hover:bg-primary border-none px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+            Customer Support & Inquiries
+          </Badge>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight text-balance">
+            Get in Touch with AMS Star
+          </h1>
+          <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            Need help with a repair booking? Looking for a specific spare part? Our Jayanagar workshop desk is ready to assist you.
+          </p>
+        </div>
+      </section>
 
-      <div className="grid lg:grid-cols-2 gap-12 items-start">
-        {/* Contact Info */}
-        <div className="space-y-8">
-          <Card className="border-none shadow-none bg-primary/5 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            <CardContent className="p-8 space-y-8 relative z-10">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-background rounded-full flex items-center justify-center text-primary shadow-sm shrink-0">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Our Workshop</h3>
-                  <p className="text-muted-foreground">No.13, 6th cross,Someshwaranagar,Jayanagar 1st Block</p>
-                  <p className="text-muted-foreground">Bengaluru, Karnataka 560011</p>
-                </div>
-              </div>
+      {/* Main Contact Section */}
+      <section className="py-20 container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          
+          {/* Left Column: Workshop Details & Guarantee */}
+          <div className="lg:col-span-5 space-y-6">
+            
+            {/* Workshop Address Card */}
+            <Card variant="glass" className="p-8 space-y-8 relative overflow-hidden border-border/80">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
               
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-background rounded-full flex items-center justify-center text-primary shadow-sm shrink-0">
-                  <Phone className="w-6 h-6" />
+              <div className="space-y-6 relative z-10">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0">
+                    <MapPin className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-foreground font-heading mb-1">Central Workshop</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">No.13, 6th Cross, Someshwaranagar, Jayanagar 1st Block</p>
+                    <p className="text-muted-foreground text-sm font-semibold mt-0.5">Bengaluru, Karnataka 560011</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Call Us</h3>
-                  <p className="text-muted-foreground">+91 8050195311</p>
-                  <p className="text-muted-foreground text-sm mt-1">Available 9 AM - 8 PM daily</p>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-foreground font-heading mb-1">Call Helpline</h3>
+                    <p className="text-primary font-bold text-lg">+91 8050195311</p>
+                    <p className="text-muted-foreground text-xs mt-0.5">Active 8 AM - 9 PM Daily for Dispatch</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0">
+                    <Mail className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-foreground font-heading mb-1">Email Desk</h3>
+                    <p className="text-muted-foreground text-sm font-medium">amsstarhomeappliancees@gmail.com</p>
+                  </div>
                 </div>
               </div>
+            </Card>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-background rounded-full flex items-center justify-center text-primary shadow-sm shrink-0">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Email Us</h3>
-                  <p className="text-muted-foreground">amsstarhomeappliancees@gmail.com</p>
-                </div>
+            {/* 90-Day Warranty Guarantee Card */}
+            <Card variant="interactive" className="p-6 flex items-start gap-4 border-emerald-500/30 bg-emerald-500/5">
+              <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 shrink-0">
+                <ShieldCheck className="w-6 h-6" />
               </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="p-6 flex items-start gap-4">
-              <ShieldCheck className="w-8 h-8 text-green-600 shrink-0" />
               <div>
-                <h4 className="font-semibold mb-1">90-Day Repair Warranty</h4>
-                <p className="text-sm text-muted-foreground">All our repairs come with a standard 90-day warranty on parts and labor. If the same issue occurs, we fix it free.</p>
+                <h4 className="font-bold text-base text-foreground font-heading mb-1">90-Day Repair Guarantee</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Every repair performed by our technicians comes backed by a 90-day comprehensive service warranty on parts and labor.
+                </p>
               </div>
-            </CardContent>
-          </Card>
+            </Card>
+
+          </div>
+
+          {/* Right Column: Contact Form */}
+          <div className="lg:col-span-7">
+            <ContactForm />
+          </div>
+
         </div>
 
-        {/* Contact Form */}
-        <Card className="border-border shadow-sm">
-          <CardContent className="p-8">
-            <h2 className="text-2xl font-bold mb-6 font-heading">Send a Message</h2>
-            <form className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Your Name</label>
-                  <Input placeholder="John Doe" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Phone Number</label>
-                  <Input placeholder="+91 90000 00000" />
-                </div>
+        {/* Workshop Location Map Frame */}
+        <div className="mt-16 rounded-3xl overflow-hidden border border-border/80 shadow-xl bg-card">
+          <div className="p-6 border-b border-border/50 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+                <MapPin className="w-5 h-5" />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Email Address</label>
-                <Input type="email" placeholder="john@example.com" />
+              <div>
+                <h3 className="font-bold text-base text-foreground font-heading">Jayanagar Workshop Location</h3>
+                <p className="text-xs text-muted-foreground">Someshwaranagar 1st Block, Bengaluru</p>
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Subject</label>
-                <select className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <option>General Inquiry</option>
-                  <option>Repair Status</option>
-                  <option>Part Request</option>
-                  <option>Feedback/Complaint</option>
-                </select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Message</label>
-                <Textarea placeholder="How can we help you?" className="min-h-[120px] resize-none" />
-              </div>
-              <Button className="w-full h-12 text-lg rounded-full mt-4">Send Message</Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
+            </div>
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+              Open 8 AM - 9 PM
+            </span>
+          </div>
 
-      {/* Map Placeholder */}
-      <div className="mt-16 bg-muted rounded-2xl h-80 flex flex-col items-center justify-center text-muted-foreground border-2 border-dashed">
-        <MapPin className="w-12 h-12 mb-4 opacity-50" />
-        <p className="font-medium">Interactive Map Placeholder</p>
-        <p className="text-sm">Embed Google Maps iframe here</p>
-      </div>
+          {/* Responsive Map Embed */}
+          <div className="w-full h-80 bg-slate-900 relative">
+            <iframe
+              title="AMS Star Workshop Location Map"
+              src="https://maps.google.com/maps?q=Someshwaranagar,Jayanagar%201st%20Block%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-full border-0 filter grayscale opacity-90 hover:grayscale-0 transition-all duration-500"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+
+      </section>
     </div>
   );
 }

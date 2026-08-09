@@ -19,6 +19,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
     }
 
+    if (!user.password) {
+      // Account was created via Google — there is no password to check.
+      return NextResponse.json(
+        { error: "This account uses Google Sign-In. Please continue with Google instead." },
+        { status: 401 }
+      );
+    }
+
     const valid = await verifyPassword(password, user.password);
     if (!valid) {
       return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });

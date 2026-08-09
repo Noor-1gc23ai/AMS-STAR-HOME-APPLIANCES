@@ -98,7 +98,7 @@ export async function GET(req: NextRequest) {
         bookingsLast7Days,
         ordersLast7Days,
       },
-      bookingsByStatus: Object.fromEntries(bookingsByStatus.map((b) => [b.status, b._count])),
+      bookingsByStatus: Object.fromEntries(bookingsByStatus.map((b: { status: string; _count: number }) => [b.status, b._count])),
       recentBookings,
       recentOrders,
     });

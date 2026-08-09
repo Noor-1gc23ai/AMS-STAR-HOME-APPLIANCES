@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useCallback, useMemo, ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/fetcher";
 
 type UserRole = "CUSTOMER" | "ADMIN";
@@ -27,40 +28,52 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
 
-  const fetchUser = async () => {
+  const fetchUser = useCallback(async () => {
     try {
       const data = await apiFetch<User>("/api/auth/me");
-setUser(data);
+      setUser(data);
     } catch {
       setUser(null);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchUser();
-  }, []);
+  }, [fetchUser]);
 
-  const refreshUser = async () => {
+  const refreshUser = useCallback(async () => {
     await fetchUser();
-  };
+  }, [fetchUser]);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try {
       await apiFetch("/api/auth/logout", { method: "POST" });
     } finally {
       setUser(null);
-      window.location.href = "/";
+      // Client-side navigation instead of a full page reload — router.refresh()
+      // re-runs server components (so anything reading auth state server-side
+      // picks up the logged-out state) without the blocking whole-page reload
+      // a `window.location.href` assignment would cause.
+      router.push("/");
+      router.refresh();
     }
-  };
+  }, [router]);
 
-  return (
-    <AuthContext.Provider value={{ user, isLoading, refreshUser, logout }}>
-      {children}
-    </AuthContext.Provider>
+  // Memoized so the context value is only a new object when user/isLoading
+  // actually change — without this, every AuthProvider render (which happens
+  // at the root of the whole app) creates a new object + new function
+  // references, and every component calling useAuth() anywhere re-renders
+  // even when nothing they care about changed.
+  const value = useMemo(
+    () => ({ user, isLoading, refreshUser, logout }),
+    [user, isLoading, refreshUser, logout]
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

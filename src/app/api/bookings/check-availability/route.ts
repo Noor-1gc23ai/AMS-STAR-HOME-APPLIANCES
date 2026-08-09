@@ -55,10 +55,10 @@ export async function GET(req: NextRequest) {
     for (const slot of TIME_SLOTS) {
       const [start] = slot.split("-");
       const bookedMechanicIds = new Set([
-        ...bookedSlots.filter((s) => s.startTime === start).map((s) => s.mechanicId),
-        ...confirmedBookings.filter((b) => b.preferredSlot === slot && b.mechanicId).map((b) => b.mechanicId!),
+        ...bookedSlots.filter((s: any) => s.startTime === start).map((s: any) => s.mechanicId),
+        ...confirmedBookings.filter((b: any) => b.preferredSlot === slot && b.mechanicId).map((b: any) => b.mechanicId!),
       ]);
-      slotAvailability[slot] = mechanics.filter((m) => !bookedMechanicIds.has(m.id)).length;
+      slotAvailability[slot] = mechanics.filter((m: any) => !bookedMechanicIds.has(m.id)).length;
     }
 
     const availableSlots = TIME_SLOTS.map((slot) => ({

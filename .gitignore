@@ -1,28 +1,7 @@
-node_modules/
-
-# Next.js
+node_modules
 .next/
-out/
-
-# Prisma
-prisma/migrations/
-!prisma/schema.prisma
-
-# Production build
-build/
-
-# Environment
+*.tsbuildinfo
 .env
 .env.local
-.env.*.local
-
-# Debug logs
-npm-debug.log*
-pnpm-debug.log*
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# VS Code
-.vscode/
+.env.production
+*.log

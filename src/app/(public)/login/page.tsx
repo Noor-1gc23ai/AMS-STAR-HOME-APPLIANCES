@@ -14,6 +14,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Loader2, Wrench } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { GoogleButton } from "@/components/auth/google-button";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -30,6 +32,12 @@ function LoginForm() {
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
+
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error) toast.error(error);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onSubmit = async (data: z.infer<typeof loginSchema>) => {
     try {
@@ -86,7 +94,7 @@ function LoginForm() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-medium">Password</label>
-                <Link href="#" className="text-xs text-primary hover:underline">Forgot password?</Link>
+                <Link href="/forgot-password" className="text-xs text-primary hover:underline">Forgot password?</Link>
               </div>
               <Input 
                 type="password" 
@@ -102,7 +110,18 @@ function LoginForm() {
               Sign In
             </Button>
           </form>
-          
+
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+            </div>
+          </div>
+
+          <GoogleButton />
+
           <div className="mt-8 pt-6 border-t text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
             <Link href="/register" className="font-medium text-primary hover:underline">

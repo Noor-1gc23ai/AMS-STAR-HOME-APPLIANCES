@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Loader2, Wrench } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
+import { GoogleButton } from "@/components/auth/google-button";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -21,7 +22,7 @@ const registerSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
   const { refreshUser } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
@@ -116,7 +117,18 @@ export default function RegisterPage() {
               Register
             </Button>
           </form>
-          
+
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+            </div>
+          </div>
+
+          <GoogleButton label="Sign up with Google" />
+
           <div className="mt-8 pt-6 border-t text-center text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link href="/login" className="font-medium text-primary hover:underline">
@@ -126,5 +138,13 @@ export default function RegisterPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterForm />
+    </Suspense>
   );
 }

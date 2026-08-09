@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
     });
 
     const subtotal = items.reduce(
-      (sum, item) => sum + Number(item.product.price) * item.quantity,
+      (sum: number, item: any) => sum + Number(item.product.price) * item.quantity,
       0
     );
 

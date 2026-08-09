@@ -7,13 +7,13 @@ async function main() {
   console.log("Seeding database...");
 
   // Admin user
-  const adminPassword = await bcrypt.hash("AmsAdmin@2024!", 12);
+  const adminPassword = await bcrypt.hash("admin123", 12);
   const admin = await db.user.upsert({
-    where: { email: "amsstarhomeappliances@gmail.com" },
+    where: { email: "noorullahmasih1098@gmail.com@gmail.com" },
     update: {},
     create: {
       name: "AMS Star Admin",
-      email: "amsstarhomeappliances@gmail.com",
+      email: "noorullahmasih1098@gmail.com",
       phone: "8050195311",
       password: adminPassword,
       role: "ADMIN",
@@ -45,9 +45,10 @@ async function main() {
     { key: "businessName", value: "AMS Star Home Appliances" },
     { key: "businessPhone", value: "8050195311" },
     { key: "businessWhatsApp", value: "+918050195311" },
-    { key: "businessEmail", value: "amsstarhomeappliances@gmail.com" },
+    { key: "businessEmail", value: "noorullahmasih1098@gmail.com" },
     { key: "businessAddress", value: "Bengaluru, Karnataka - 560001" },
-    { key: "tagline", value: "Bengaluru's Trusted Appliance Repair Specialists" },
+    { key: "tagline", value: "Bengaluru's Trusted Appliance Repair Specialists"
+},
     { key: "serviceChargeRefrigerator", value: "300" },
     { key: "serviceChargeWashingMachine", value: "350" },
     { key: "serviceChargeMicrowaveOven", value: "250" },
@@ -63,7 +64,7 @@ async function main() {
   console.log("Settings seeded");
 
   console.log("Seeding complete!");
-  console.log("Admin login: amsstarhomeappliances@gmail.com / AmsAdmin@2024!");
+  console.log("Admin login: noorullahmasih1098@gmail.com / admin123");
 }
 
 main()

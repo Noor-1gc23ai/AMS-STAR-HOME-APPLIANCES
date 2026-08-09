@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Run stock validation + order creation + stock decrement in a single transaction
-    const order = await db.$transaction(async (tx) => {
+    const order = await db.$transaction(async (tx: any) => {
       // Re-read products inside transaction for consistent stock levels
       const productIds = data.items.map((i) => i.productId);
       const products = await tx.product.findMany({
@@ -89,14 +89,14 @@ export async function POST(req: NextRequest) {
       }
 
       for (const item of data.items) {
-        const product = products.find((p) => p.id === item.productId)!;
+        const product = products.find((p: any) => p.id === item.productId)!;
         if (product.stock < item.quantity) {
           throw new Error(`Insufficient stock for ${product.name}`);
         }
       }
 
-      const subtotal = data.items.reduce((sum, item) => {
-        const product = products.find((p) => p.id === item.productId)!;
+      const subtotal = data.items.reduce((sum: number, item: any) => {
+        const product = products.find((p: any) => p.id === item.productId)!;
         return sum + Number(product.price) * item.quantity;
       }, 0);
 
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
           status: "PENDING",
           items: {
             create: data.items.map((item) => {
-              const product = products.find((p) => p.id === item.productId)!;
+              const product = products.find((p: any) => p.id === item.productId)!;
               return {
                 productId: item.productId,
                 productName: product.name,

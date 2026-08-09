@@ -13,13 +13,18 @@ export async function PATCH(
 
     const { productId } = await params;
 
-    console.log("USER:", user.userId);
-    console.log("PRODUCT:", productId);
-
     const body = await req.json();
-    console.log("BODY:", body);
+    const parsed = updateCartSchema.safeParse(body);
+    if (!parsed.success) {
+      return badRequest(parsed.error.errors[0]?.message ?? "Invalid quantity");
+    }
+    const { quantity } = parsed.data;
 
-    const { quantity } = body;
+    const product = await db.product.findUnique({ where: { id: productId } });
+    if (!product) return notFound("Product not found");
+    if (product.stock < quantity) {
+      return badRequest(`Only ${product.stock} units available`);
+    }
 
     const updated = await db.cartItem.update({
       where: {
@@ -33,11 +38,10 @@ export async function PATCH(
       },
     });
 
-    console.log("UPDATED:", updated);
-
     return ok(updated);
-  } catch (err) {
-    console.error("PATCH ERROR:", err);
+  } catch (err: unknown) {
+    if ((err as { code?: string }).code === "P2025") return notFound("Cart item not found");
+    console.error("[PATCH /api/cart/[productId]]", err);
     return serverError(err);
   }
 }
