@@ -9,7 +9,7 @@ async function main() {
   // Admin user
   const adminPassword = await bcrypt.hash("admin123", 12);
   const admin = await db.user.upsert({
-    where: { email: "noorullahmasih1098@gmail.com@gmail.com" },
+    where: { email: "noorullahmasih1098@gmail.com" },
     update: {},
     create: {
       name: "AMS Star Admin",
