@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { apiFetch } from "@/lib/fetcher";
+import { useApiQuery } from "@/hooks/use-api-query";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,21 +12,13 @@ import { Plus, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export default function AdminMechanicsPage() {
-  const [mechanics, setMechanics] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isLoading, refetch } = useApiQuery<{ data?: any[] } | any[]>("/api/mechanics?admin=true");
+  const mechanics = Array.isArray(data) ? data : data?.data || [];
   const [search, setSearch] = useState("");
 
   const fetchMechanics = () => {
-    setIsLoading(true);
-    apiFetch("/api/mechanics?admin=true")
-      .then((res: any) => setMechanics(res.data || res || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load mechanics"))
-      .finally(() => setIsLoading(false));
+    void refetch();
   };
-
-  useEffect(() => {
-    fetchMechanics();
-  }, []);
 
   const filteredMechanics = mechanics.filter((m) => {
     const q = search.toLowerCase();

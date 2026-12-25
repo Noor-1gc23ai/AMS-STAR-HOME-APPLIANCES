@@ -1,27 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { apiFetch } from "@/lib/fetcher";
+import { useApiQuery } from "@/hooks/use-api-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertCircle, CalendarCheck, Clock, MapPin, Wrench } from "lucide-react";
+import { AlertCircle, Clock } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 
 export default function OffersPage() {
-  const [offers, setOffers] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    apiFetch("/api/offers")
-      .then((res: any) => setOffers(res.data || res || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load offers"))
-      .finally(() => setIsLoading(false));
-  }, []);
+  const { data, isLoading } = useApiQuery<{ data?: any[] } | any[]>("/api/offers");
+  const offers = Array.isArray(data) ? data : data?.data || [];
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl">
+    <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16 max-w-4xl">
       <div className="text-center space-y-4 mb-12">
         <Badge variant="secondary" className="px-4 py-1 text-sm bg-primary/10 text-primary border-primary/20">Special Promotions</Badge>
         <h1 className="text-4xl font-bold font-heading">Current Offers</h1>
@@ -51,16 +42,16 @@ export default function OffersPage() {
                     </Badge>
                   )}
                 </div>
-                <div className="p-8 flex-1 flex flex-col justify-center relative z-10">
-                  <h3 className="text-2xl font-bold mb-2">{offer.title}</h3>
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-center relative z-10">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2">{offer.title}</h3>
                   <p className="text-muted-foreground mb-6">{offer.description}</p>
-                  <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mt-auto pt-4 border-t border-border/50">
-                    <div className="text-sm font-medium text-muted-foreground flex items-center bg-muted/50 px-3 py-1.5 rounded-full">
-                      <Clock className="w-4 h-4 mr-2 text-primary" /> 
+                  <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between mt-auto pt-4 border-t border-border/50">
+                    <div className="text-sm font-medium text-muted-foreground flex items-center justify-center sm:justify-start bg-muted/50 px-3 py-1.5 rounded-full">
+                      <Clock className="w-4 h-4 mr-2 text-primary shrink-0" /> 
                       Valid till {new Date(offer.endDate).toLocaleDateString()}
                     </div>
-                    <Link href="/shop">
-                      <Button className="rounded-full px-6">Shop Now</Button>
+                    <Link href="/shop" className="w-full sm:w-auto">
+                      <Button className="rounded-full px-6 w-full sm:w-auto">Shop Now</Button>
                     </Link>
                   </div>
                 </div>

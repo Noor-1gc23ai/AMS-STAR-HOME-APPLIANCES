@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { apiFetch } from "@/lib/fetcher";
+import { useApiQuery } from "@/hooks/use-api-query";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,21 +13,13 @@ import { toast } from "sonner";
 import Image from "next/image";
 
 export default function AdminProductsPage() {
-  const [products, setProducts] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isLoading, refetch } = useApiQuery<{ products?: any[] }>("/api/products?admin=true");
+  const products = data?.products || [];
   const [search, setSearch] = useState("");
 
   const fetchProducts = () => {
-    setIsLoading(true);
-    apiFetch("/api/products?admin=true")
-      .then((res: any) => setProducts(res.products || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load products"))
-      .finally(() => setIsLoading(false));
+    void refetch();
   };
-
-  useEffect(() => {
-    fetchProducts();
-  }, []);
 
   const filteredProducts = products.filter((p) => {
     const q = search.toLowerCase();

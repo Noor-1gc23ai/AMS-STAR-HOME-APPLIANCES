@@ -12,6 +12,7 @@ import {
   Users,
   Settings,
   Tags,
+  BadgePercent,
   Menu,
   Wrench,
   ArrowLeft,
@@ -31,6 +32,7 @@ const navItems = [
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/products", label: "Products", icon: PackageSearch },
   { href: "/admin/categories", label: "Categories", icon: Tags },
+  { href: "/admin/offers", label: "Offers", icon: BadgePercent },
   { href: "/admin/mechanics", label: "Mechanics", icon: Users },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

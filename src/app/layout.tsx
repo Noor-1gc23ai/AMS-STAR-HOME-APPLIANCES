@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   },
   description:
     "Bengaluru's trusted neighborhood service desk for home appliance repairs and sales.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
 };
 
 export const viewport: Viewport = {

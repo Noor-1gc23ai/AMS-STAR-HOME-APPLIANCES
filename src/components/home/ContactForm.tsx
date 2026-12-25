@@ -51,7 +51,7 @@ export function ContactForm() {
   };
 
   return (
-    <Card variant="elevated" className="p-8 sm:p-10 relative overflow-hidden border-border/80 shadow-2xl">
+    <Card variant="elevated" className="p-5 sm:p-8 lg:p-10 relative overflow-hidden border-border/80 shadow-2xl">
       {/* Top Accent Line */}
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500" />
 

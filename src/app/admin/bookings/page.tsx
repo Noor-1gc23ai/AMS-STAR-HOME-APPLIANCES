@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { apiFetch } from "@/lib/fetcher";
+import { useState } from "react";
+import { useApiQuery } from "@/hooks/use-api-query";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { Select } from "@/components/ui/select";
 import Link from "next/link";
 import { Eye, Search, ChevronRight } from "lucide-react";
-import { toast } from "sonner";
 
 const STATUS_OPTIONS = ["ALL", "PENDING", "CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"] as const;
 
@@ -20,17 +19,10 @@ function statusVariant(status: string) {
 }
 
 export default function AdminBookingsPage() {
-  const [bookings, setBookings] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isLoading } = useApiQuery<{ bookings?: any[]; data?: any[] }>("/api/bookings");
+  const bookings = data?.bookings || data?.data || [];
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<string>("ALL");
-
-  useEffect(() => {
-    apiFetch("/api/bookings")
-      .then((res: any) => setBookings(res.bookings || res.data || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load bookings"))
-      .finally(() => setIsLoading(false));
-  }, []);
 
   const filteredBookings = bookings.filter((b) => {
     const matchesSearch =

@@ -25,19 +25,21 @@ const SEQUENCE = [
   },
 ] as const;
 
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 export function HeroStatusCard() {
   const isDesktop = useIsDesktop();
   const [step, setStep] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [reducedMotion, setReducedMotion] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = prefersReducedMotion();
+
+  useEffect(() => {
+    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!mq) return;
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -78,29 +80,33 @@ export function HeroStatusCard() {
         transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
         transition: "transform 300ms ease-out",
       }}
-      className="w-[15.5rem] sm:w-72 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl shadow-2xl shadow-black/30 p-4 sm:p-5"
+      className="w-full max-w-sm lg:max-w-none rounded-2xl border border-border/70 bg-card/90 dark:bg-slate-900/80 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/30 p-4 sm:p-5"
     >
-      <div className="text-black text-xs font-semibold uppercase tracking-wider">
-        Live dispatch
+      <div className="flex items-center gap-2 text-foreground text-xs font-semibold uppercase tracking-wider">
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+        </span>
+        <span>Live dispatch</span>
       </div>
 
       <div className="mt-3 flex items-start gap-3">
-        <div className="shrink-0 w-9 h-9 rounded-full bg-black/10 flex items-center justify-center">
-          <Icon className="w-[1.125rem] h-[1.125rem] text-black" />
+        <div className="shrink-0 w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+          <Icon className="w-[1.125rem] h-[1.125rem]" />
         </div>
 
-        <div className="min-w-0">
-          <p className="text-black text-sm font-semibold font-heading truncate">
+        <div className="min-w-0 flex-1">
+          <p className="text-foreground text-sm font-semibold font-heading truncate">
             {current.detail}
           </p>
 
-          <p className="text-black/60 text-xs truncate">
+          <p className="text-muted-foreground text-xs truncate">
             {current.sub}
           </p>
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between text-[0.7rem] text-black/50">
+      <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[0.7rem] text-muted-foreground">
         <span>{current.label}</span>
 
         <div className="flex gap-1">
@@ -110,7 +116,7 @@ export function HeroStatusCard() {
               className={`h-1 rounded-full transition-all duration-500 ${
                 i === step
                   ? "w-4 bg-primary"
-                  : "w-1 bg-black/25"
+                  : "w-1 bg-muted-foreground/30"
               }`}
             />
           ))}

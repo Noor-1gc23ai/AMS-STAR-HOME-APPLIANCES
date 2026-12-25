@@ -72,7 +72,7 @@ export default function BookingDetailPage() {
           {/* Status Timeline */}
           <div className="mb-12">
             <div className="flex justify-between items-center relative">
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-muted -z-10 rounded-full overflow-hidden">
+              <div className="absolute left-0 top-4 -translate-y-1/2 w-full h-1 bg-muted z-0 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-primary transition-all duration-300"
                   style={{ width: `${(Math.max(0, currentStepIndex) / (steps.length - 1)) * 100}%` }}
@@ -82,7 +82,7 @@ export default function BookingDetailPage() {
                 const isCompleted = idx <= currentStepIndex;
                 const isCurrent = idx === currentStepIndex;
                 return (
-                  <div key={step.id} className="flex flex-col items-center bg-card px-2 text-center max-w-[80px]">
+                  <div key={step.id} className="relative z-10 flex flex-col items-center bg-card px-1.5 sm:px-2 text-center max-w-[84px]">
                     <div className={cn(
                       "w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-colors",
                       isCompleted ? "bg-primary border-primary text-primary-foreground" : "border-muted bg-background text-muted-foreground"
@@ -106,12 +106,12 @@ export default function BookingDetailPage() {
               <div>
                 <h3 className="text-lg font-semibold mb-3">Service Details</h3>
                 <div className="space-y-4 bg-muted/20 p-4 rounded-xl border border-border/50">
-                  <div className="flex justify-between pb-3 border-b border-border/50">
-                    <span className="text-muted-foreground text-sm">Appliance</span>
-                    <span className="font-medium">{booking.applianceType.replace("_", " ")}</span>
+                  <div className="flex justify-between gap-4 pb-3 border-b border-border/50">
+                    <span className="text-muted-foreground text-sm shrink-0">Appliance</span>
+                    <span className="font-medium text-right">{booking.applianceType.replace("_", " ")}</span>
                   </div>
-                  <div className="flex justify-between pb-3 border-b border-border/50">
-                    <span className="text-muted-foreground text-sm">Issue</span>
+                  <div className="flex justify-between gap-4 pb-3 border-b border-border/50">
+                    <span className="text-muted-foreground text-sm shrink-0">Issue</span>
                     <span className="font-medium text-right">{booking.issueCategory}</span>
                   </div>
                   {booking.issueDescription && (

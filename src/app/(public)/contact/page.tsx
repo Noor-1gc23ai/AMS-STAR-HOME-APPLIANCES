@@ -7,7 +7,7 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-background text-white py-24 px-4 text-center relative overflow-hidden">
+      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-background text-white pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-500/10 blur-3xl pointer-events-none" />
         <div className="container mx-auto max-w-3xl space-y-6 relative z-10">
           <Badge className="bg-primary text-primary-foreground hover:bg-primary border-none px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Workshop Address Card */}
-            <Card variant="glass" className="p-8 space-y-8 relative overflow-hidden border-border/80">
+            <Card variant="glass" className="p-5 sm:p-8 space-y-8 relative overflow-hidden border-border/80">
               <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
               
               <div className="space-y-6 relative z-10">
@@ -60,9 +60,9 @@ export default function ContactPage() {
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0">
                     <Mail className="w-6 h-6" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-bold text-lg text-foreground font-heading mb-1">Email Desk</h3>
-                    <p className="text-muted-foreground text-sm font-medium">amsstarhomeappliancees@gmail.com</p>
+                    <p className="text-muted-foreground text-sm font-medium break-all">amsstarhomeappliancees@gmail.com</p>
                   </div>
                 </div>
               </div>
@@ -92,17 +92,17 @@ export default function ContactPage() {
 
         {/* Workshop Location Map Frame */}
         <div className="mt-16 rounded-3xl overflow-hidden border border-border/80 shadow-xl bg-card">
-          <div className="p-6 border-b border-border/50 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+          <div className="p-4 sm:p-6 border-b border-border/50 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20 shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-bold text-base text-foreground font-heading">Jayanagar Workshop Location</h3>
                 <p className="text-xs text-muted-foreground">Someshwaranagar 1st Block, Bengaluru</p>
               </div>
             </div>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 shrink-0">
               Open 8 AM - 9 PM
             </span>
           </div>

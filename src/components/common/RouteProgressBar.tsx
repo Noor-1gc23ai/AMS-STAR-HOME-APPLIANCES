@@ -3,16 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Instant navigation feedback.
-//
-// Right now, clicking a link gives zero visual response until the next
-// page's data has finished loading — on a slow connection that reads as
-// "did my click even register?" This adds the same top progress bar used by
-// GitHub, YouTube, Linear, etc: it starts filling the instant a same-tab
-// link is clicked, and completes when the route actually changes.
-// ─────────────────────────────────────────────────────────────────────────────
-
+// Instant top progress bar for route navigation.
+// Includes a safety timeout so it never hangs forever if a navigation
+// redirects back to the same URL or is aborted.
 export function RouteProgressBar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -33,23 +26,46 @@ export function RouteProgressBar() {
       if (!anchor) return;
 
       const href = anchor.getAttribute("href");
-      if (!href || href.startsWith("#") || anchor.target === "_blank") return;
+      if (
+        !href ||
+        href.startsWith("#") ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        anchor.target === "_blank"
+      ) {
+        return;
+      }
 
       const url = new URL(anchor.href, window.location.href);
       const isSameOrigin = url.origin === window.location.origin;
-      const isSamePage = url.pathname === window.location.pathname && url.search === window.location.search;
+      const isSamePage =
+        url.pathname === window.location.pathname &&
+        url.search === window.location.search;
       if (!isSameOrigin || isSamePage) return;
 
       clearTimers();
       setVisible(true);
-      setProgress(15);
-      timers.current.push(setTimeout(() => setProgress(45), 100));
-      timers.current.push(setTimeout(() => setProgress(70), 400));
-      timers.current.push(setTimeout(() => setProgress(85), 1200));
+      setProgress(20);
+      timers.current.push(setTimeout(() => setProgress(55), 120));
+      timers.current.push(setTimeout(() => setProgress(80), 450));
+      timers.current.push(setTimeout(() => setProgress(92), 1200));
+      // Safety auto-hide so the bar never gets stuck permanently
+      timers.current.push(
+        setTimeout(() => {
+          setProgress(100);
+          setTimeout(() => {
+            setVisible(false);
+            setProgress(0);
+          }, 180);
+        }, 4500)
+      );
     };
 
     document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    return () => {
+      document.removeEventListener("click", handleClick);
+      clearTimers();
+    };
   }, []);
 
   useEffect(() => {
@@ -59,7 +75,7 @@ export function RouteProgressBar() {
     const hide = setTimeout(() => {
       setVisible(false);
       setProgress(0);
-    }, 200);
+    }, 180);
     timers.current.push(hide);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, searchParams]);
@@ -69,10 +85,10 @@ export function RouteProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[100] h-[3px] bg-transparent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] bg-transparent"
     >
       <div
-        className="h-full bg-primary shadow-[0_0_8px_var(--color-primary)] transition-all duration-300 ease-out"
+        className="h-full bg-primary shadow-[0_0_8px_var(--color-primary)] transition-all duration-200 ease-out"
         style={{ width: `${progress}%`, opacity: progress === 100 ? 0 : 1 }}
       />
     </div>

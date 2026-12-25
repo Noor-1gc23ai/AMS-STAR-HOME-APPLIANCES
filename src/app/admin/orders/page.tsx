@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { apiFetch } from "@/lib/fetcher";
+import { useApiQuery, setApiCache } from "@/hooks/use-api-query";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -12,22 +13,16 @@ import { toast } from "sonner";
 const ORDER_STATUSES = ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED", "REFUNDED"] as const;
 
 export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isLoading } = useApiQuery<{ orders?: any[]; data?: any[] }>("/api/orders");
+  const orders = data?.orders || data?.data || [];
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
-  useEffect(() => {
-    apiFetch("/api/orders")
-      .then((res: any) => setOrders(res.orders || res.data || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load orders"))
-      .finally(() => setIsLoading(false));
-  }, []);
-
   const updateStatus = async (id: string, status: string) => {
-    const previous = orders;
+    const previous = data;
     setUpdatingId(id);
-    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
+    const updated = orders.map((o) => (o.id === id ? { ...o, status } : o));
+    setApiCache("/api/orders", { ...(data || {}), orders: updated });
     try {
       await apiFetch(`/api/orders/${id}`, {
         method: "PATCH",
@@ -35,7 +30,7 @@ export default function AdminOrdersPage() {
       });
       toast.success("Order status updated");
     } catch (err: any) {
-      setOrders(previous);
+      if (previous) setApiCache("/api/orders", previous);
       toast.error(err.message || "Failed to update order status");
     } finally {
       setUpdatingId(null);

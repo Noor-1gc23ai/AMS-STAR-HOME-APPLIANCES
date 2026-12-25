@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Maximize2, ImageIcon, X, ShieldCheck } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Maximize2, ImageIcon, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 
 const GALLERY_ITEMS = [
@@ -144,22 +144,16 @@ export function ApplianceGallerySection() {
                     height={625}
                     className="w-full h-full object-cover"
                   />
-                  <button
-                    onClick={() => setSelectedImage(null)}
-                    className="absolute top-4 right-4 z-20 p-2 rounded-full bg-slate-950/80 text-white border border-white/20 backdrop-blur-md hover:bg-slate-900 transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
                 </div>
 
-                <div className="p-6 sm:p-8 space-y-3">
+                <div className="p-5 sm:p-8 space-y-3">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>{selectedImage.category} Service</span>
                   </div>
-                  <h3 className="text-2xl font-bold font-heading text-foreground">
+                  <DialogTitle className="text-xl sm:text-2xl font-bold font-heading text-foreground leading-snug">
                     {selectedImage.title}
-                  </h3>
+                  </DialogTitle>
                   <p className="text-muted-foreground text-sm leading-relaxed">
                     {selectedImage.description}
                   </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createBookingSchema, CreateBookingInput, TIME_SLOTS, ISSUE_CATEGORIES } from "@/lib/validations/booking";
@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MapPin, Refrigerator, Wind, Microwave } from "lucide-react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/fetcher";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const steps = [
@@ -21,10 +21,11 @@ const steps = [
   { id: "address", title: "Address" },
 ];
 
-export default function BookPage() {
+function BookFormContent() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const form = useForm<CreateBookingInput>({
     resolver: zodResolver(createBookingSchema),
@@ -42,6 +43,17 @@ export default function BookPage() {
   });
 
   const applianceType = form.watch("applianceType");
+
+  useEffect(() => {
+    const typeParam = searchParams.get("type")?.toUpperCase();
+    if (
+      typeParam === "REFRIGERATOR" ||
+      typeParam === "WASHING_MACHINE" ||
+      typeParam === "MICROWAVE_OVEN"
+    ) {
+      form.setValue("applianceType", typeParam);
+    }
+  }, [searchParams, form]);
   const preferredDate = form.watch("preferredDate");
   const issueCategories = form.watch("issueCategory")?.split(",").filter(Boolean) || [];
   const preferredSlot = form.watch("preferredSlot");
@@ -92,7 +104,7 @@ export default function BookPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-3xl">
+    <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16 max-w-3xl">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-heading mb-2">Book a Repair</h1>
         <p className="text-muted-foreground">Fill in the details below to schedule your service.</p>
@@ -100,7 +112,7 @@ export default function BookPage() {
 
       {/* Progress Bar */}
       <div className="mb-8 flex items-center justify-between relative">
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-muted -z-10 rounded-full overflow-hidden">
+        <div className="absolute left-0 top-5 -translate-y-1/2 w-full h-1 bg-muted z-0 rounded-full overflow-hidden">
           <div 
             className="h-full bg-primary transition-all duration-300"
             style={{ width: `${(currentStep / (steps.length - 1)) * 100}%` }}
@@ -110,7 +122,7 @@ export default function BookPage() {
           const isCompleted = idx < currentStep;
           const isCurrent = idx === currentStep;
           return (
-            <div key={step.id} className="flex flex-col items-center bg-background px-2">
+            <div key={step.id} className="relative z-10 flex flex-col items-center bg-background px-2">
               <div className={cn(
                 "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-colors",
                 isCompleted ? "bg-primary border-primary text-primary-foreground" : 
@@ -199,7 +211,7 @@ export default function BookPage() {
               
               <div className="space-y-4">
                 <label className="text-sm font-medium">Issue Category</label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {availableCategories.map(cat => (
                     <button
                       key={cat}
@@ -298,7 +310,7 @@ export default function BookPage() {
                   <Input {...form.register("street")} placeholder="e.g. 42, 3rd Cross" />
                   {form.formState.errors.street && <p className="text-sm text-destructive">{form.formState.errors.street.message}</p>}
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Area</label>
                     <Input {...form.register("area")} placeholder="e.g. Jayanagar" />
@@ -313,7 +325,7 @@ export default function BookPage() {
                 
                 <div className="space-y-4 pt-6 border-t">
                   <h3 className="text-lg font-medium">Payment Method</h3>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <button
                       type="button"
                       onClick={() => form.setValue("paymentMethod", "CASH")}
@@ -365,5 +377,13 @@ export default function BookPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function BookPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto px-4 pt-28 pb-16 max-w-3xl text-center text-muted-foreground">Loading booking form...</div>}>
+      <BookFormContent />
+    </Suspense>
   );
 }

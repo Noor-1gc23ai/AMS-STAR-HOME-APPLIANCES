@@ -27,6 +27,8 @@ export function ServiceIllustration({ icon: Icon, label, photoSrc }: ServiceIllu
     );
   }
 
+  const patternId = `grid-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
   return (
     <div className="flex-1 w-full aspect-square rounded-3xl overflow-hidden border border-border/50 shadow-sm relative bg-gradient-to-br from-primary/10 via-primary/5 to-background">
       <svg
@@ -36,11 +38,11 @@ export function ServiceIllustration({ icon: Icon, label, photoSrc }: ServiceIllu
         aria-hidden="true"
       >
         <defs>
-          <pattern id={`grid-${label}`} width="20" height="20" patternUnits="userSpaceOnUse">
+          <pattern id={patternId} width="20" height="20" patternUnits="userSpaceOnUse">
             <path d="M20 0H0V20" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary" />
           </pattern>
         </defs>
-        <rect width="200" height="200" fill={`url(#grid-${label})`} />
+        <rect width="200" height="200" fill={`url(#${patternId})`} />
       </svg>
 
       <div className="relative w-full h-full flex flex-col items-center justify-center gap-5 p-10 text-center">

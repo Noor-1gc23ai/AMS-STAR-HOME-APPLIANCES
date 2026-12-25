@@ -31,6 +31,8 @@ export async function GET(req: NextRequest) {
       recentOrders,
       bookingsLast7Days,
       ordersLast7Days,
+      bookingsByStatus,
+      revenueThisMonth,
     ] = await Promise.all([
       db.booking.count(),
       db.booking.count({ where: { status: "PENDING" } }),
@@ -65,19 +67,15 @@ export async function GET(req: NextRequest) {
       }),
       db.booking.count({ where: { createdAt: { gte: last7Days } } }),
       db.order.count({ where: { createdAt: { gte: last7Days } } }),
+      db.booking.groupBy({
+        by: ["status"],
+        _count: true,
+      }),
+      db.order.aggregate({
+        _sum: { total: true },
+        where: { paymentStatus: "PAID", createdAt: { gte: last30Days } },
+      }),
     ]);
-
-    // Bookings by status
-    const bookingsByStatus = await db.booking.groupBy({
-      by: ["status"],
-      _count: true,
-    });
-
-    // Revenue last 30 days (grouped by day is complex; return total)
-    const revenueThisMonth = await db.order.aggregate({
-      _sum: { total: true },
-      where: { paymentStatus: "PAID", createdAt: { gte: last30Days } },
-    });
 
     return ok({
       stats: {

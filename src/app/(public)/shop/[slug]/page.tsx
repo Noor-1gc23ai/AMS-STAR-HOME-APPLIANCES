@@ -49,12 +49,12 @@ export default function ProductDetailPage() {
     }
   };
 
-  if (isLoading) return <div className="container mx-auto py-24 text-center">Loading product...</div>;
-  if (!product) return <div className="container mx-auto py-24 text-center">Product not found</div>;
+  if (isLoading) return <div className="container mx-auto px-4 pt-28 pb-24 text-center">Loading product...</div>;
+  if (!product) return <div className="container mx-auto px-4 pt-28 pb-24 text-center">Product not found</div>;
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
-      <div className="grid md:grid-cols-2 gap-12">
+    <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16 max-w-6xl">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
         {/* Images */}
         <div className="space-y-4">
           <div className="aspect-square bg-muted rounded-2xl overflow-hidden relative border border-border/50">
@@ -123,10 +123,10 @@ export default function ProductDetailPage() {
             )}
           </div>
 
-          <div className="flex gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
             <Button 
               size="lg" 
-              className="flex-1 rounded-full h-14 text-lg" 
+              className="flex-1 rounded-full h-14 text-base sm:text-lg" 
               onClick={addToCart}
               disabled={product.stock <= 0}
             >
@@ -138,7 +138,7 @@ export default function ProductDetailPage() {
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 mb-8 py-6 border-y">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 py-6 border-y">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                 <ShieldCheck className="w-5 h-5" />

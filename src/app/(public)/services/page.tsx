@@ -9,7 +9,7 @@ export default function ServicesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-background text-white py-24 px-4 text-center relative overflow-hidden">
+      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-background text-white pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-500/10 blur-3xl pointer-events-none" />
         <div className="container mx-auto max-w-3xl space-y-6 relative z-10">
           <Badge className="bg-primary text-primary-foreground hover:bg-primary border-none px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
@@ -48,7 +48,7 @@ export default function ServicesPage() {
                 <CheckCircle2 className="text-primary w-5 h-5 shrink-0" /> Thermostat & PCB repair
               </li>
             </ul>
-            <div className="pt-4 flex items-center gap-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link href="/book?type=REFRIGERATOR">
                 <Button variant="primary" size="lg" className="rounded-full shadow-lg">
                   Book Refrigerator Service
@@ -84,7 +84,7 @@ export default function ServicesPage() {
                 <CheckCircle2 className="text-primary w-5 h-5 shrink-0" /> Motherboard repair & replacement
               </li>
             </ul>
-            <div className="pt-4 flex items-center gap-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link href="/book?type=WASHING_MACHINE">
                 <Button variant="primary" size="lg" className="rounded-full shadow-lg">
                   Book Washer Service
@@ -120,7 +120,7 @@ export default function ServicesPage() {
                 <CheckCircle2 className="text-primary w-5 h-5 shrink-0" /> Door latch & control panel repair
               </li>
             </ul>
-            <div className="pt-4 flex items-center gap-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link href="/book?type=MICROWAVE_OVEN">
                 <Button variant="primary" size="lg" className="rounded-full shadow-lg">
                   Book Microwave Service
@@ -147,9 +147,9 @@ export default function ServicesPage() {
 
           <div className="grid md:grid-cols-2 gap-8">
             <Card variant="interactive">
-              <CardContent className="p-8 space-y-6">
+              <CardContent className="p-6 sm:p-8 space-y-6">
                 <div className="flex items-center gap-4">
-                  <div className="p-3.5 bg-primary/10 border border-primary/20 rounded-2xl text-primary shadow-xs">
+                  <div className="p-3.5 bg-primary/10 border border-primary/20 rounded-2xl text-primary shadow-xs shrink-0">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
@@ -166,9 +166,9 @@ export default function ServicesPage() {
             </Card>
 
             <Card variant="interactive">
-              <CardContent className="p-8 space-y-6">
+              <CardContent className="p-6 sm:p-8 space-y-6">
                 <div className="flex items-center gap-4">
-                  <div className="p-3.5 bg-primary/10 border border-primary/20 rounded-2xl text-primary shadow-xs">
+                  <div className="p-3.5 bg-primary/10 border border-primary/20 rounded-2xl text-primary shadow-xs shrink-0">
                     <PenTool className="w-6 h-6" />
                   </div>
                   <div>

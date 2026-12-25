@@ -144,7 +144,7 @@ export function ServicesSection() {
                         </div>
 
                         {/* Title & Price Row */}
-                        <div className="flex items-baseline justify-between gap-2 mb-2">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
                           <h3 className={`font-bold font-heading text-foreground tracking-tight ${isFeatured ? "text-2xl sm:text-3xl" : "text-xl"}`}>
                             {service.title}
                           </h3>

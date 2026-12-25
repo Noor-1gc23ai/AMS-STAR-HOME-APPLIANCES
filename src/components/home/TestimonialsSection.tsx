@@ -100,7 +100,7 @@ export function TestimonialsSection() {
                 </div>
 
                 {/* Customer Info Footer */}
-                <div className="pt-4 border-t border-border/40 flex items-center justify-between">
+                <div className="pt-4 border-t border-border/40 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-md">
                       {testimonial.name.charAt(0)}

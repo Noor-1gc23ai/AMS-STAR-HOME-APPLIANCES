@@ -36,8 +36,8 @@ export default function AddressesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold font-heading">My Addresses</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading">My Addresses</h1>
         <Button className="gap-2"><Plus className="w-4 h-4" /> Add New</Button>
       </div>
 
@@ -71,7 +71,7 @@ export default function AddressesPage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex justify-end gap-2 mt-6 pt-4 border-t opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex justify-end gap-2 mt-6 pt-4 border-t opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                   <Button variant="outline" size="sm"><Edit className="w-4 h-4 mr-2" /> Edit</Button>
                   <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => deleteAddress(address.id)}>
                     <Trash2 className="w-4 h-4" />

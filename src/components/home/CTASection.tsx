@@ -15,7 +15,7 @@ export function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="max-w-5xl mx-auto rounded-3xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 p-10 sm:p-16 text-center shadow-2xl relative overflow-hidden text-white"
+          className="max-w-5xl mx-auto rounded-3xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 p-7 sm:p-12 lg:p-16 text-center shadow-2xl relative overflow-hidden text-white"
         >
           {/* Ambient Glowing Radial Halos inside CTA card */}
           <div className="absolute -top-24 -left-24 w-80 h-80 bg-blue-600/30 rounded-full blur-3xl pointer-events-none" />
@@ -36,8 +36,8 @@ export function CTASection() {
             Book a certified technician in minutes. Transparent pricing, 90-day service warranty, and same-day response across Bengaluru.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/book">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+            <Link href="/book" className="w-full sm:w-auto">
               <Button
                 variant="primary"
                 size="xl"
@@ -49,7 +49,7 @@ export function CTASection() {
               </Button>
             </Link>
 
-            <Link href="/services">
+            <Link href="/services" className="w-full sm:w-auto">
               <Button
                 variant="glass"
                 size="xl"
@@ -61,7 +61,7 @@ export function CTASection() {
           </div>
 
           {/* Bottom Trust Icons */}
-          <div className="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-8 text-xs font-medium text-slate-400">
+          <div className="mt-10 sm:mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-xs font-medium text-slate-400">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-blue-400" />
               <span>90-Day Warranty</span>

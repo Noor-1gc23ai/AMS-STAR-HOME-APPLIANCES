@@ -77,10 +77,10 @@ export default function CheckoutPage() {
     }
   };
 
-  if (isLoading) return <div className="container mx-auto py-24 text-center">Loading checkout...</div>;
+  if (isLoading) return <div className="container mx-auto px-4 pt-28 pb-24 text-center">Loading checkout...</div>;
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-6xl">
+    <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16 max-w-6xl">
       <h1 className="text-3xl font-bold font-heading mb-8">Secure Checkout</h1>
       
       <div className="grid lg:grid-cols-3 gap-8">

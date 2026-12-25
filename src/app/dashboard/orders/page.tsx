@@ -1,22 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { apiFetch } from "@/lib/fetcher";
+import { useApiQuery } from "@/hooks/use-api-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { IndianRupee, ShoppingBag } from "lucide-react";
-import { toast } from "sonner";
 
 export default function CustomerOrdersPage() {
-  const [orders, setOrders] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    apiFetch("/api/orders")
-      .then((res: any) => setOrders(res.orders || res.data || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load orders"))
-      .finally(() => setIsLoading(false));
-  }, []);
+  const { data, isLoading } = useApiQuery<{ orders?: any[]; data?: any[] }>("/api/orders");
+  const orders = data?.orders || data?.data || [];
 
   return (
     <div className="space-y-6">
@@ -30,8 +21,8 @@ export default function CustomerOrdersPage() {
         <div className="space-y-4">
           {orders.map(order => (
             <Card key={order.id} className="overflow-hidden">
-              <div className="border-b bg-muted/20 px-6 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-4">
+              <div className="border-b bg-muted/20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <span className="font-mono font-medium">{order.orderNumber}</span>
                   <span className="text-sm text-muted-foreground">{new Date(order.createdAt).toLocaleDateString()}</span>
                 </div>

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { apiFetch } from "@/lib/fetcher";
+import { useApiQuery } from "@/hooks/use-api-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,22 +10,14 @@ import { Tags, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isLoading, refetch } = useApiQuery<{ data?: any[] } | any[]>("/api/categories");
+  const categories = Array.isArray(data) ? data : data?.data || [];
   const [isCreating, setIsCreating] = useState(false);
   const [newCatName, setNewCatName] = useState("");
 
   const fetchCategories = () => {
-    setIsLoading(true);
-    apiFetch("/api/categories")
-      .then((res: any) => setCategories(res.data || res || []))
-      .catch((err: any) => toast.error(err.message || "Failed to load categories"))
-      .finally(() => setIsLoading(false));
+    void refetch();
   };
-
-  useEffect(() => {
-    fetchCategories();
-  }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,8 +80,8 @@ export default function AdminCategoriesPage() {
         
         <div className="lg:col-span-2">
           <Card>
-            <div className="overflow-hidden">
-              <table className="w-full text-sm text-left">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left min-w-[420px]">
                 <thead className="text-xs text-muted-foreground uppercase bg-muted/50 border-b">
                   <tr>
                     <th className="px-6 py-3 font-medium">Name</th>

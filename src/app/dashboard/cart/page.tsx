@@ -141,14 +141,14 @@ export default function CartPage() {
                     )}
                   </div>
 
-                  <div className="flex-1 flex flex-col justify-between">
-                    <div className="flex justify-between">
-                      <div>
-                        <h3 className="font-semibold">{item.product.name}</h3>
+                  <div className="flex-1 min-w-0 flex flex-col justify-between">
+                    <div className="flex flex-wrap justify-between gap-2">
+                      <div className="min-w-0">
+                        <h3 className="font-semibold break-words">{item.product.name}</h3>
                         <p className="text-sm text-muted-foreground">{item.product.brand}</p>
                       </div>
 
-                      <p className="font-bold flex items-center">
+                      <p className="font-bold flex items-center shrink-0">
                         <IndianRupee className="w-4 h-4" />
                         {item.product.price}
                       </p>

@@ -18,7 +18,7 @@ export default function Error({ error, reset }: ErrorProps) {
       : "An unexpected error occurred. Our team has been notified.";
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
+    <main className="flex min-h-screen flex-col items-center justify-center p-6 sm:p-12 md:p-24">
       <div className="text-center space-y-4">
         <h1 className="text-2xl font-bold">Something went wrong</h1>
         <p className="text-muted-foreground">{message}</p>

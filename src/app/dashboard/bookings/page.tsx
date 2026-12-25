@@ -28,10 +28,10 @@ export default function BookingsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold font-heading">My Bookings</h1>
-        <Link href="/book">
-          <Button>Book New Repair</Button>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading">My Bookings</h1>
+        <Link href="/book" className="w-full sm:w-auto">
+          <Button className="w-full sm:w-auto">Book New Repair</Button>
         </Link>
       </div>
       
@@ -43,7 +43,7 @@ export default function BookingsPage() {
         <div className="space-y-4">
           {bookings.map(booking => (
             <Card key={booking.id} className="overflow-hidden hover:border-primary/50 transition-colors">
-              <div className="border-b bg-muted/20 px-6 py-3 flex items-center justify-between">
+              <div className="border-b bg-muted/20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-sm font-medium">{booking.bookingNumber}</span>
                   <Badge variant={

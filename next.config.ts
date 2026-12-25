@@ -9,7 +9,17 @@ const nextConfig: NextConfig = {
 
   compress: true,
 
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "react-icons",
+      "framer-motion",
+      "date-fns",
+    ],
+  },
+
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -25,6 +35,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://res.cloudinary.com",
       "font-src 'self' data:",
+      "frame-src 'self' https://maps.google.com https://www.google.com",
       "connect-src 'self' https: ws: wss:",
       "object-src 'none'",
       "base-uri 'self'",
