@@ -13,6 +13,7 @@ import {
   Settings,
   Tags,
   BadgePercent,
+  TerminalSquare,
   Menu,
   Wrench,
   ArrowLeft,
@@ -34,6 +35,7 @@ const navItems = [
   { href: "/admin/categories", label: "Categories", icon: Tags },
   { href: "/admin/offers", label: "Offers", icon: BadgePercent },
   { href: "/admin/mechanics", label: "Mechanics", icon: Users },
+  { href: "/admin/system", label: "System", icon: TerminalSquare },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
